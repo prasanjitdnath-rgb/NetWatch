@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- outer ring -->
+    <path
+        android:pathData="M54,54m-28,0a28,28 0 1,0 56,0a28,28 0 1,0 -56,0"
+        android:strokeColor="#6622D3EE"
+        android:strokeWidth="2.5" />
+    <!-- middle ring -->
+    <path
+        android:pathData="M54,54m-18,0a18,18 0 1,0 36,0a18,18 0 1,0 -36,0"
+        android:strokeColor="#BB22D3EE"
+        android:strokeWidth="3" />
+    <!-- sweep line -->
+    <path
+        android:pathData="M54,54L74,34"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <!-- centre dot -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M54,54m-5.5,0a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0" />
+    <!-- blips: sent (amber) and received (green) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M40,40m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M68,70m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+</vector>
