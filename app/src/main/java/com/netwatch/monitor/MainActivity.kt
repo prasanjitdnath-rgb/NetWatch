@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.netwatch.monitor.core.LogStore
 import com.netwatch.monitor.core.Monitor
 import com.netwatch.monitor.core.Prefs
