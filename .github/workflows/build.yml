@@ -26,12 +26,24 @@ jobs:
         with:
           gradle-version: 8.10.2
 
+      # Dependency downloads can hit rate limits (HTTP 429); retry with a growing pause.
       - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          for attempt in 1 2 3 4; do
+            gradle :app:assembleDebug --no-daemon && exit 0
+            echo "Attempt $attempt failed, retrying in $((attempt * 45))s..."
+            sleep $((attempt * 45))
+          done
+          exit 1
 
       - name: Build release APK
         continue-on-error: true
-        run: gradle :app:assembleRelease --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle :app:assembleRelease --no-daemon && exit 0
+            sleep $((attempt * 45))
+          done
+          exit 1
 
       - name: Collect APKs
         run: |
