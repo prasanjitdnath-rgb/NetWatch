@@ -159,9 +159,9 @@ class MonitorVpnService : VpnService() {
         val isAck = (flags and Pkt.ACK) != 0
         if (syn && !isAck) {
             if (c == null) {
-                c = TcpConn(key, src, sp, dst, dp, seq)
-                tcpMap[key] = c
-                pool.execute { c.connect() }
+                val nc = TcpConn(key, src, sp, dst, dp, seq)
+                tcpMap[key] = nc
+                pool.execute { nc.connect() }
             }
             return
         }

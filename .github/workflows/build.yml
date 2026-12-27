@@ -26,7 +26,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug + release APK
-        run: gradle assembleDebug assembleRelease --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle assembleDebug assembleRelease --no-daemon --console=plain 2>&1 | tee build.log || {
+            echo "================ COMPILER ERRORS ================"
+            grep -E "^e: |error:|What went wrong" -A2 build.log | head -80
+            exit 1
+          }
 
       - name: Rename APKs
         run: |
