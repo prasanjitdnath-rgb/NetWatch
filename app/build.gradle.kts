@@ -5,28 +5,24 @@ plugins {
 }
 
 android {
-    namespace = "com.netwatch.monitor"
-    compileSdk = 35
+    namespace = "com.pj.netwatch"
+    compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.netwatch.monitor"
-        minSdk = 29            // getConnectionOwnerUid (which app owns a connection) needs Android 10+
-        targetSdk = 35
+        applicationId = "com.pj.netwatch"
+        minSdk = 29
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signed with the debug key so the release APK installs directly.
-            // Replace with your own signing config before publishing anywhere.
+            isMinifyEnabled = false
+            // Signed with the debug key so the release APK is directly installable.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -36,12 +32,10 @@ android {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    implementation(platform("androidx.compose:compose-bom:2024.09.00"))
     implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
-    implementation("androidx.activity:activity-compose:1.9.3")
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("androidx.activity:activity-compose:1.9.2")
+    implementation("androidx.core:core-ktx:1.13.1")
 }

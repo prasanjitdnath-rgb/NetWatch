@@ -3,12 +3,12 @@ name: Build APK
 on:
   push:
     branches: [main, master]
-    tags: ["v*"]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write   # needed only to attach the APK to a GitHub Release on tags
+  contents: write
 
 jobs:
   build:
@@ -19,44 +19,29 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      # Installs Gradle itself, so no gradle-wrapper.jar has to be committed.
+      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.10.2
+          gradle-version: '8.9'
 
-      # Dependency downloads can hit rate limits (HTTP 429); retry with a growing pause.
-      - name: Build debug APK
-        run: |
-          for attempt in 1 2 3 4; do
-            gradle :app:assembleDebug --no-daemon && exit 0
-            echo "Attempt $attempt failed, retrying in $((attempt * 45))s..."
-            sleep $((attempt * 45))
-          done
-          exit 1
+      - name: Build debug + release APK
+        run: gradle assembleDebug assembleRelease --no-daemon --stacktrace
 
-      - name: Build release APK
-        continue-on-error: true
-        run: |
-          for attempt in 1 2 3; do
-            gradle :app:assembleRelease --no-daemon && exit 0
-            sleep $((attempt * 45))
-          done
-          exit 1
-
-      - name: Collect APKs
+      - name: Rename APKs
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/*.apk dist/NetWatch-debug.apk
-          cp app/build/outputs/apk/release/*.apk dist/NetWatch-release.apk || true
+          cp app/build/outputs/apk/debug/app-debug.apk dist/NetWatch-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/NetWatch-release.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NetWatch-apk
+          name: NetWatch-APK
           path: dist/*.apk
 
-      - name: Attach APKs to the GitHub Release
+      - name: Publish GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
