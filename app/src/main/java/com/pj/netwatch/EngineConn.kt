@@ -88,7 +88,7 @@ class EngineConn(
         engine.beginHandshake()
         while (true) {
             when (engine.handshakeStatus) {
-                HandshakeStatus.NEED_UNWRAP, HandshakeStatus.NEED_UNWRAP_AGAIN -> {
+                HandshakeStatus.NEED_UNWRAP -> {
                     unwrapOnce() ?: throw IOException("closed during handshake")
                 }
                 HandshakeStatus.NEED_WRAP -> wrapOnce(ByteBuffer.allocate(0))
